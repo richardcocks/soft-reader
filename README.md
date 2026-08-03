@@ -29,10 +29,22 @@ release Firefox, load it temporarily:
 1. Open `about:debugging#/runtime/this-firefox`
 2. **Load Temporary Add-on…**
 3. Pick `manifest.json` from this folder
+4. **Grant site access.** Under Manifest V3 Firefox does not hand out
+   `<all_urls>` at install — until you allow it, the addon can see nothing.
+   Open the popup and click **Grant access to all sites**, or set it from
+   `about:addons` → Soft Reader → Permissions → *Access your data for all
+   websites*.
+5. Reload any tab you want it to act on
 
 Temporary addons are unloaded when Firefox restarts. To make it permanent,
 submit the packaged zip to [addons.mozilla.org](https://addons.mozilla.org/developers/)
 as an unlisted addon and install the signed `.xpi` it returns.
+
+Check the packaging before submitting:
+
+```bash
+npx web-ext lint --source-dir . --ignore-files "node_modules/**" "test/**" "package*.json" --self-hosted
+```
 
 Package it with:
 
@@ -131,11 +143,11 @@ userstyles off either.
 
 | Path | Purpose |
 | --- | --- |
-| `manifest.json` | MV2. Firefox grants `<all_urls>` at install; under MV3 it becomes an opt-in the user has to hunt for. |
+| `manifest.json` | MV3, Firefox 140+ (142+ on Android). |
 | `src/lib/settings.js` | Defaults, storage helpers, per-site resolution. Shared by every context. |
 | `src/lib/color.js` | Parsing, alpha compositing, WCAG luminance, contrast correction. |
 | `src/content/soft-reader.js` | The traversal, measurement and styling passes. |
-| `src/background/background.js` | Toolbar badge and keyboard shortcut. |
+| `src/background/background.js` | Toolbar badge and keyboard shortcut. An MV3 event page, so it keeps no state between events. |
 | `src/popup/` | Quick controls. |
 | `src/options/` | Full settings, with a live preview. |
 | `test/` | Node tests. Nothing here ships in the addon. |

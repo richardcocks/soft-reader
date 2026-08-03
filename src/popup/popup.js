@@ -6,6 +6,9 @@ let origin = null;
 let tabId = null;
 let settings = null;
 let report = null;
+let granted = true;
+
+const ALL_SITES = { origins: ['<all_urls>'] };
 let writeTimer = null;
 let queued = {};
 
@@ -39,6 +42,16 @@ function renderStatus() {
   const text = el('status-text');
   const force = el('force');
   const forced = origin !== null && settings.forced[origin] === true;
+
+  el('permission').hidden = granted;
+
+  // Without host access the addon cannot read the page at all, and it cannot
+  // read the tab's URL either — so say that plainly instead of reporting a
+  // per-site state that would be meaningless.
+  if (!granted) {
+    box.hidden = true;
+    return;
+  }
 
   if (!origin || !srIsActive(settings, origin)) {
     box.hidden = true;
@@ -181,6 +194,23 @@ el('options').addEventListener('click', () => {
 });
 
 /**
+ * MV3 host permissions are not granted at install on Firefox — the user has to
+ * allow them. Requesting must happen inside a user gesture, so it hangs off
+ * this click. Firefox closes the popup to show its own dialog.
+ */
+el('grant').addEventListener('click', async () => {
+  try {
+    granted = await browser.permissions.request(ALL_SITES);
+  } catch (e) {
+    granted = false;
+  }
+  if (granted) {
+    await refreshReport();
+    render();
+  }
+});
+
+/**
  * Ask the page itself what it did. Targeting frame 0 keeps the answer coming
  * from the top document rather than whichever iframe replies first.
  */
@@ -196,6 +226,12 @@ async function refreshReport() {
 }
 
 (async function init() {
+  try {
+    granted = await browser.permissions.contains(ALL_SITES);
+  } catch (e) {
+    granted = true; // Cannot tell; assume fine rather than nag.
+  }
+
   const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
   origin = tab && tab.url ? srOrigin(tab.url) : null;
   tabId = tab ? tab.id : null;
