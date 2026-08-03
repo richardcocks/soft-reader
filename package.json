@@ -4,9 +4,14 @@
   "private": true,
   "description": "Firefox addon applying minimum font size, minimum contrast and serif body text without restructuring the page.",
   "scripts": {
-    "test": "node test/color.test.js && node test/settings.test.js && node test/content.test.js"
+    "test": "node test/color.test.js && node test/settings.test.js && node test/content.test.js",
+    "lint": "web-ext lint --source-dir . --ignore-files \"node_modules/**\" \"test/**\" \"package*.json\"",
+    "build": "web-ext build --source-dir . --ignore-files \"node_modules/**\" \"test/**\" \"package*.json\" --overwrite-dest",
+    "sign": "web-ext sign --channel=unlisted --source-dir . --ignore-files \"node_modules/**\" \"test/**\" \"package*.json\"",
+    "start": "web-ext run --source-dir . --ignore-files \"node_modules/**\" \"test/**\" \"package*.json\""
   },
   "devDependencies": {
-    "jsdom": "^29.0.0"
+    "jsdom": "^29.0.0",
+    "web-ext": "^10.5.0"
   }
 }

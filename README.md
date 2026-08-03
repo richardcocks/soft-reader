@@ -36,9 +36,29 @@ release Firefox, load it temporarily:
    websites*.
 5. Reload any tab you want it to act on
 
-Temporary addons are unloaded when Firefox restarts. To make it permanent,
-submit the packaged zip to [addons.mozilla.org](https://addons.mozilla.org/developers/)
-as an unlisted addon and install the signed `.xpi` it returns.
+Temporary addons are unloaded when Firefox restarts. To make it permanent, get
+it signed — see below.
+
+## Signing it for permanent install
+
+Firefox will not permanently install an unsigned addon on release builds, but
+Mozilla will sign one for you without listing it publicly. Get an API key and
+secret from [Manage API Keys](https://addons.mozilla.org/developers/addon/api/key/),
+then:
+
+```bash
+WEB_EXT_API_KEY=user:12345:67 WEB_EXT_API_SECRET=your-secret npm run sign
+```
+
+`web-ext` reads any option from a matching `WEB_EXT_*` environment variable, so
+no credentials go on the command line or into a file. Automated review takes a
+few minutes and the signed `.xpi` lands in `web-ext-artifacts/`.
+
+Install it with `about:addons` → the gear icon → **Install Add-on From File**.
+It survives restarts, and site permissions still have to be granted once.
+
+Each upload needs a version AMO has not seen before, so bump `version` in
+`manifest.json` before re-signing.
 
 Check the packaging before submitting:
 

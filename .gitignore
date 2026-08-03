@@ -1,4 +1,8 @@
 node_modules/
 *.xpi
+
+# AMO signing credentials — never commit these
+.env
+*.pem
 *.zip
 web-ext-artifacts/
