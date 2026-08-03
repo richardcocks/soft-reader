@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Soft Reader settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Soft Reader</h1>
+      <p class="lede">
+        Raises typographic floors on pages you read — a minimum text size, a
+        minimum contrast ratio and serif body text — without rebuilding the
+        page the way a full reader mode does.
+      </p>
+
+      <section>
+        <h2>Preview</h2>
+        <div id="preview">
+          <p class="preview-heading">The quick brown fox</p>
+          <p class="preview-body">
+            Typography is the craft of endowing human language with a durable
+            visual form. This paragraph is rendered with your current settings,
+            including the contrast correction applied to faint grey text.
+          </p>
+          <p class="preview-faint">This line started out as low-contrast grey.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>When to step in</h2>
+
+        <div class="field">
+          <label class="check">
+            <input type="checkbox" id="auto-detect" />
+            <span>Only step in when a page needs it</span>
+          </label>
+          <p class="hint">
+            Each page is measured before anything is changed, judged on its
+            actual prose — long runs of text, weighted by length, so a cramped
+            navigation bar cannot condemn a well-set article and one faint
+            caption cannot either. A page is left completely alone unless its
+            body text falls below your minimum size, more than a fifth of its
+            text fails your contrast ratio, or its lines are set tighter than
+            1.25. Judging a page is deliberately stricter than fixing one.
+          </p>
+          <p class="hint">
+            Turn this off to apply the treatment everywhere, which is what you
+            want if you simply prefer serif text.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Text</h2>
+
+        <div class="field">
+          <label for="min-font">Minimum text size</label>
+          <input type="range" id="min-font" min="12" max="26" step="1" />
+          <output id="out-font"></output>
+          <p class="hint">Text is never rendered smaller than this.</p>
+        </div>
+
+        <div class="field">
+          <label class="check">
+            <input type="checkbox" id="scale-up" />
+            <span>Scale the page proportionally</span>
+          </label>
+          <p class="hint">
+            When body text is below the minimum, everything grows by the same
+            factor so headings keep their relative weight instead of the whole
+            page flattening to one size.
+          </p>
+        </div>
+
+        <div class="field">
+          <label for="max-scale">Maximum scale factor</label>
+          <input type="range" id="max-scale" min="1" max="2.5" step="0.1" />
+          <output id="out-scale"></output>
+        </div>
+
+        <div class="field">
+          <label for="min-line">Minimum line spacing</label>
+          <input type="range" id="min-line" min="1" max="2.2" step="0.05" />
+          <output id="out-line"></output>
+          <p class="hint">A multiple of the font size. Slide to the far left to leave line spacing alone.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Contrast</h2>
+
+        <div class="field">
+          <label for="min-contrast">Minimum contrast ratio</label>
+          <input type="range" id="min-contrast" min="1" max="12" step="0.5" />
+          <output id="out-contrast"></output>
+          <p class="hint">
+            WCAG AA is 4.5:1 for body text and AAA is 7:1. Text keeps its hue —
+            it is only pushed toward black or white far enough to clear the bar.
+            Large text is held to a lower ratio, as the guidelines allow.
+          </p>
+        </div>
+
+        <div class="field">
+          <label class="check">
+            <input type="checkbox" id="skip-textured" />
+            <span>Leave text on images and gradients alone</span>
+          </label>
+          <p class="hint">
+            The real backdrop behind such text cannot be measured, so correcting
+            it is guesswork. Recommended.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Typeface</h2>
+
+        <div class="field">
+          <label class="check">
+            <input type="checkbox" id="serif" />
+            <span>Serif body text</span>
+          </label>
+          <p class="hint">
+            Skipped where a site already uses a serif, and on code, icon fonts
+            and form controls.
+          </p>
+        </div>
+
+        <div class="field">
+          <label for="serif-stack">Font stack</label>
+          <input type="text" id="serif-stack" spellcheck="false" />
+        </div>
+      </section>
+
+      <section>
+        <h2>Sites</h2>
+
+        <div class="field">
+          <label class="check">
+            <input type="checkbox" id="default-on" />
+            <span>On by default for new sites</span>
+          </label>
+        </div>
+
+        <div class="field">
+          <p class="hint" id="sites-empty">No per-site exceptions yet.</p>
+          <ul id="sites"></ul>
+        </div>
+      </section>
+
+      <footer>
+        <button type="button" id="reset">Restore defaults</button>
+        <span id="status" role="status"></span>
+      </footer>
+    </main>
+
+    <script src="../lib/settings.js"></script>
+    <script src="../lib/color.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

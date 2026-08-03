@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Soft Reader</h1>
+      <label class="switch" title="Turn Soft Reader on or off for this site">
+        <input type="checkbox" id="site-toggle" />
+        <span class="track"><span class="thumb"></span></span>
+      </label>
+    </header>
+
+    <p class="site" id="site-name">&nbsp;</p>
+
+    <div id="status" hidden>
+      <p id="status-text"></p>
+      <button type="button" id="force" class="link"></button>
+    </div>
+
+    <div id="controls">
+      <div class="row">
+        <label for="min-font">Minimum text size</label>
+        <output id="out-font"></output>
+      </div>
+      <input type="range" id="min-font" min="12" max="26" step="1" />
+
+      <div class="row">
+        <label for="min-contrast">Minimum contrast</label>
+        <output id="out-contrast"></output>
+      </div>
+      <input type="range" id="min-contrast" min="1" max="12" step="0.5" />
+
+      <div class="row">
+        <label for="min-line">Line spacing</label>
+        <output id="out-line"></output>
+      </div>
+      <input type="range" id="min-line" min="1" max="2.2" step="0.05" />
+
+      <label class="check">
+        <input type="checkbox" id="serif" />
+        <span>Serif body text</span>
+      </label>
+
+      <label class="check">
+        <input type="checkbox" id="scale-up" />
+        <span>Scale the page proportionally</span>
+      </label>
+    </div>
+
+    <footer>
+      <button type="button" id="master">Disable everywhere</button>
+      <button type="button" id="options" class="link">Settings</button>
+    </footer>
+
+    <script src="../lib/settings.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

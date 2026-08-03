@@ -1,0 +1,12 @@
+{
+  "name": "soft-reader",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Firefox addon applying minimum font size, minimum contrast and serif body text without restructuring the page.",
+  "scripts": {
+    "test": "node test/color.test.js && node test/settings.test.js && node test/content.test.js"
+  },
+  "devDependencies": {
+    "jsdom": "^29.0.0"
+  }
+}

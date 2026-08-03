@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="13" fill="#2b2a33"/>
+  <!--
+    The A is drawn as an outline rather than a <text> element: toolbar icons are
+    rasterised without a page context, so a glyph can come out blank.
+    Even-odd fill cuts the counter and the space between the legs.
+  -->
+  <path fill="#fbfbfe" fill-rule="evenodd"
+        d="M32 9 L52 47 L12 47 Z
+           M32 24 L38 35 L26 35 Z
+           M25 39 L39 39 L44 47 L20 47 Z"/>
+  <rect x="12" y="51" width="40" height="4" rx="2" fill="#7ab2ff"/>
+</svg>
