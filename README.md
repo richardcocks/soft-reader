@@ -69,7 +69,7 @@ npx web-ext lint --source-dir . --ignore-files "node_modules/**" "test/**" "pack
 Package it with:
 
 ```bash
-cd /c/Users/Rich/Documents/code/selfreader && zip -r -FS ../soft-reader.zip manifest.json icons src
+zip -r -FS ../soft-reader.zip manifest.json icons src
 ```
 
 ## Using it
